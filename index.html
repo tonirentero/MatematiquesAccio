@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ca" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Matemàtiques en Acció — 4t d'ESO (Allotjat a GitHub)</title>
+    
+    <!-- Tailwind CSS CDN per a dissenys ràpids i adaptatius en dispositius mòbils d'aula -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        mathDark: '#0b0f19',
+                        mathCard: '#151c2c',
+                        accentBlue: '#3b82f6',
+                        accentViolet: '#8b5cf6',
+                        accentEmerald: '#10b981'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts i FontAwesome per a una experiència docent visual i atractiva -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            background-image: 
+                radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+        }
+        /* Custom scrollbar adaptada per a pantalles de Chromebooks d'institut */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden antialiased">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3.5">
+                <div class="bg-gradient-to-tr from-blue-600 to-indigo-600 p-2.5 rounded-xl shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-calculator text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-300 to-emerald-400 bg-clip-text text-transparent">Les Matemàtiques en Acció</h1>
+                    <p class="text-[11px] text-slate-400 font-semibold tracking-wider uppercase">Projecte d'Aprenentatge Interactiu • 4t d'ESO</p>
+                </div>
+            </div>
+            
+            <!-- Botons dinàmics de navegació de l'aplicació d'una sola pàgina (SPA) -->
+            <nav class="flex items-center flex-wrap gap-1 bg-slate-900/80 p-1 border border-slate-800 rounded-xl">
+                <button onclick="navigate('tab-inici')" id="nav-tab-inici" class="nav-btn px-4 py-2 text-xs font-bold rounded-lg transition-all text-blue-400 bg-slate-950 border border-slate-800 shadow-sm flex items-center space-x-1.5">
+                    <i class="fa-solid fa-house"></i> <span>Inici</span>
+                </button>
+                <button onclick="navigate('tab-funcions')" id="nav-tab-funcions" class="nav-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-400 hover:text-white flex items-center space-x-1.5">
+                    <i class="fa-solid fa-chart-line"></i> <span>Funcions</span>
+                </button>
+                <button onclick="navigate('tab-quiz')" id="nav-tab-quiz" class="nav-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-400 hover:text-white flex items-center space-x-1.5">
+                    <i class="fa-solid fa-square-check"></i> <span>Quiz Actiu</span>
+                </button>
+                <button onclick="navigate('tab-dades')" id="nav-tab-dades" class="nav-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-400 hover:text-white flex items-center space-x-1.5">
+                    <i class="fa-solid fa-chart-simple"></i> <span>Dades</span>
+                </button>
+                <button onclick="navigate('tab-repte')" id="nav-tab-repte" class="nav-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-400 hover:text-white flex items-center space-x-1.5">
+                    <i class="fa-solid fa-puzzle-piece"></i> <span>Repte</span>
+                </button>
+                <button onclick="navigate('tab-docent')" id="nav-tab-docent" class="nav-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-400 hover:text-white flex items-center space-x-1.5">
+                    <i class="fa-solid fa-graduation-cap"></i> <span>Racó Docent</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8">
+
+        <!-- SECTION 1: INICI (Dashboard) -->
+        <section id="tab-inici" class="tab-content block space-y-6 animate-fadeIn">
+            <!-- Hero de benvinguda de la matèria -->
+            <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950/40 border border-slate-800/80 p-6 md:p-8 rounded-3xl relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+                
+                <div class="max-w-3xl space-y-4 relative z-10">
+                    <div class="inline-flex items-center space-x-2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Creat per al repàs curricular actiu de 4t d'ESO • LOMLOE</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                        Transforma l'abstracció matemàtica en acció visual i interactiva
+                    </h2>
+                    <p class="text-sm md:text-base text-slate-400 leading-relaxed">
+                        Benvingut/da al portal d'aprenentatge matemàtic dissenyat per connectar els principals blocs de la matèria de 4t d'ESO amb simuladors manipulatius en temps real. Modifica paràmetres gràfics, avalua els teus coneixements amb el nostre quiz de 10 preguntes i posa't a prova amb un repte real de modelització de recursos hídrics.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="navigate('tab-funcions')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-3 px-5 rounded-xl shadow-lg shadow-blue-600/10 hover:shadow-blue-600/30 transition-all flex items-center space-x-1.5">
+                            <span>Explorar Funcions</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="navigate('tab-quiz')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/60 font-bold text-xs py-3 px-5 rounded-xl transition-all flex items-center space-x-1.5">
+                            <i class="fa-solid fa-circle-question text-violet-400"></i>
+                            <span>Fer el Quiz d'Autoavaluació</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Modules Matrix -->
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-cubes text-blue-500"></i> Blocs i Activitats Interactives
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Card 1: Explorador de Funcions -->
+                    <div class="bg-slate-900 border border-slate-800 hover:border-blue-500/50 p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-400 border border-blue-500/25">
+                                <i class="fa-solid fa-chart-line text-lg"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-white group-hover:text-blue-300 transition-colors">1. Explorador de Funcions</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Descobreix l'efecte del pendent, la curvatura i la base en funcions lineals, quadràtiques i exponencials mitjançant botons de control interactius en temps real.
+                            </p>
+                        </div>
+                        <button onclick="navigate('tab-funcions')" class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-bold text-blue-400 hover:text-blue-300 flex items-center justify-between">
+                            <span>Obrir simulador</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 2: Quiz Matemàtic -->
+                    <div class="bg-slate-900 border border-slate-800 hover:border-violet-500/50 p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-400 border border-violet-500/25">
+                                <i class="fa-solid fa-square-check text-lg"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-white group-hover:text-violet-300 transition-colors">2. Quiz d'Autoavaluació</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Consolida competències amb un test de 10 preguntes autocorrectives sobre àlgebra, geometria, probabilitat, estadística i representació gràfica.
+                            </p>
+                        </div>
+                        <button onclick="navigate('tab-quiz')" class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-bold text-violet-400 hover:text-violet-300 flex items-center justify-between">
+                            <span>Iniciar repàs</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 3: Laboratori de Dades -->
+                    <div class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 border border-emerald-500/25">
+                                <i class="fa-solid fa-chart-simple text-lg"></i>
+                            </div>
+                            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">3. Laboratori de Dades</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Introdueix un conjunt d'estadístiques lliures per calcular la mitjana, mediana, moda i rang, visualitzant a l'acte la distribució gràfica de freqüències.
+                            </p>
+                        </div>
+                        <button onclick="navigate('tab-dades')" class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-bold text-emerald-400 hover:text-emerald-300 flex items-center justify-between">
+                            <span>Processar dades</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOMLOE & Academic Meta Info -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3">
+                <div class="bg-slate-900/60 border border-slate-800/80 p-5 rounded-2xl space-y-2.5">
+                    <span class="text-[9px] font-bold tracking-wider text-blue-400 uppercase">Context de Projecte de Programació i Matemàtiques</span>
+                    <h4 class="text-sm font-bold text-white">Com aprenem amb aquest web?</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Aquesta plataforma s'alinea amb el desenvolupament del pensament computacional mitjançant la metodologia del <i>vibe coding</i>. L'alumnat assoleix la connexió directa entre models teòrics (equacions i paràmetres) i la seva aplicació pràctica de programació utilitzant sistemes de visualització dinàmics com l'esdeveniment <code class="text-blue-300">input</code> dels controls d'entrada.
+                    </p>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800/80 p-5 rounded-2xl space-y-2.5">
+                    <span class="text-[9px] font-bold tracking-wider text-emerald-400 uppercase">Dades Curriculars de la Unitat</span>
+                    <h4 class="text-sm font-bold text-white">Disseny i Autoria</h4>
+                    <ul class="text-xs text-slate-400 space-y-1">
+                        <li><b class="text-slate-300">Docent responsable:</b> Toni Rentero Martin</li>
+                        <li><b class="text-slate-300">Nivell Acadèmic:</b> 4t d'Educació Secundària Obligatòria (ESO)</li>
+                        <li><b class="text-slate-300">Tipologia del Centre:</b> Institut Públic d'Ensenyament</li>
+                        <li><b class="text-slate-300">Data de Disseny:</b> Juliol de 2026</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ACTIVITAT 1 — EXPLORADOR DE FUNCIONS -->
+        <section id="tab-funcions" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Panell esquerre: Controls i lliscadors -->
+                <div class="w-full lg:w-2/5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-6">
+                    <div class="space-y-1">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-blue-400">Activitat Interactiva 1</span>
+                        <h3 class="text-xl font-bold text-white">Explorador de Funcions</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Modifica els coeficients lliscants en temps real i observa com canvia instantàniament la gràfica al pla cartesià de coordenades.
+                        </p>
+                    </div>
+
+                    <!-- Triar tipus de funció -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Tipus de Funció</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setFunctionType('linear')" id="btn-func-linear" class="py-2.5 px-3 text-xs font-bold rounded-xl border transition-all text-white bg-blue-600/20 border-blue-500/40">
+                                Lineal
+                            </button>
+                            <button onclick="setFunctionType('quadratic')" id="btn-func-quadratic" class="py-2.5 px-3 text-xs font-bold rounded-xl border transition-all text-slate-400 border-slate-800 hover:border-slate-700 bg-slate-950">
+                                Quadràtica
+                            </button>
+                            <button onclick="setFunctionType('exponential')" id="btn-func-exponential" class="py-2.5 px-3 text-xs font-bold rounded-xl border transition-all text-slate-400 border-slate-800 hover:border-slate-700 bg-slate-950">
+                                Exponencial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lliscadors dinàmics -->
+                    <div class="space-y-5 pt-3 border-t border-slate-800" id="sliders-container">
+                        <div id="coef-container-a" class="space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-300" id="label-slider-a">Pendent (<span class="text-blue-400 font-mono italic">m</span> o <span class="text-blue-400 font-mono italic">a</span>):</span>
+                                <span class="font-mono bg-slate-800 px-2 py-0.5 rounded text-white font-bold" id="val-a">1.0</span>
+                            </div>
+                            <input type="range" id="slider-a" min="-5" max="5" step="0.1" value="1" oninput="handleSliderChange('a')" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                        </div>
+
+                        <div id="coef-container-b" class="space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-300" id="label-slider-b">Ordenada a l'origen (<span class="text-blue-400 font-mono italic">n</span> o <span class="text-blue-400 font-mono italic">b</span>):</span>
+                                <span class="font-mono bg-slate-800 px-2 py-0.5 rounded text-white font-bold" id="val-b">0.0</span>
+                            </div>
+                            <input type="range" id="slider-b" min="-5" max="5" step="0.1" value="0" oninput="handleSliderChange('b')" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                        </div>
+
+                        <div id="coef-container-c" class="space-y-2 hidden">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-300">Terme independent (<span class="text-blue-400 font-mono italic">c</span>):</span>
+                                <span class="font-mono bg-slate-800 px-2 py-0.5 rounded text-white font-bold" id="val-c">0.0</span>
+                            </div>
+                            <input type="range" id="slider-c" min="-5" max="5" step="0.1" value="0" oninput="handleSliderChange('c')" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Fórmules analítiques -->
+                    <div class="bg-slate-950 border border-slate-800/80 p-4 rounded-xl text-center space-y-1">
+                        <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">Expressió Algebraica Activa</span>
+                        <div class="text-lg font-bold font-mono text-white tracking-wide" id="formula-display">
+                            y = 1.00x + 0.00
+                        </div>
+                    </div>
+
+                    <!-- Punts crítics analitzats -->
+                    <div class="bg-slate-950/40 border border-slate-800/60 p-4 rounded-xl space-y-3">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Anàlisi d'elements crítics de la Funció</span>
+                        <div class="text-xs space-y-2 text-slate-300" id="analysis-points">
+                            <p class="flex justify-between">
+                                <span class="text-slate-400">Tall amb l'eix Y (Ordenada):</span>
+                                <span class="font-mono font-bold text-indigo-400" id="anal-y-intercept">(0, 0)</span>
+                            </p>
+                            <p class="flex justify-between" id="anal-x-intercept-row">
+                                <span class="text-slate-400">Arrel o tall amb l'eix X (Y=0):</span>
+                                <span class="font-mono font-bold text-blue-400" id="anal-x-intercept">(0, 0)</span>
+                            </p>
+                            <p class="flex justify-between hidden" id="anal-vertex-row">
+                                <span class="text-emerald-400 font-semibold">Vèrtex de la paràbola (mín/màx):</span>
+                                <span class="font-mono font-bold text-emerald-400" id="anal-vertex">(0, 0)</span>
+                            </p>
+                            <p class="flex justify-between hidden" id="anal-asymptote-row">
+                                <span class="text-violet-400 font-semibold">Asímptota horitzontal:</span>
+                                <span class="font-mono font-bold text-violet-400" id="anal-asymptote">y = 0</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panell dret: Canvas interactiu -->
+                <div class="flex-1 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between h-[520px] relative">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+                            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Representació Gràfica en Canvas</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold flex items-center space-x-1.5 bg-slate-950 px-2 py-1 rounded-md border border-slate-800">
+                            <i class="fa-solid fa-mouse-pointer text-blue-400"></i>
+                            <span>Mou el ratolí pel gràfic per llegir coordenades (x,y)</span>
+                        </span>
+                    </div>
+
+                    <div class="flex-1 w-full bg-slate-950 border border-slate-800 rounded-xl overflow-hidden relative cursor-crosshair">
+                        <canvas id="function-canvas" class="block w-full h-full"></canvas>
+                        
+                        <!-- Marcador de coordenades dinàmiques -->
+                        <div id="canvas-coordinates" class="absolute top-4 right-4 bg-slate-900/95 border border-slate-800 px-3 py-2 rounded-lg text-xs font-mono text-blue-400 hidden shadow-xl z-10">
+                            (x: 0.00, y: 0.00)
+                        </div>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between text-[11px] text-slate-400 bg-slate-950/40 p-2 rounded-xl">
+                        <span>Escala de representació: <b class="text-slate-300 font-mono">1 quadrat = 1 unitat numèrica</b></span>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="resetFunctionSliders()" class="text-blue-400 hover:text-white font-semibold transition-colors flex items-center gap-1">
+                                <i class="fa-solid fa-rotate-left"></i> Reiniciar valors
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ACTIVITAT 2 — QUIZ MATEMÀTIC -->
+        <section id="tab-quiz" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-2xl relative overflow-hidden">
+                
+                <!-- Pantalla inicial del Quiz -->
+                <div id="quiz-splash" class="text-center space-y-6 py-4">
+                    <div class="inline-flex p-4 bg-violet-500/15 text-violet-400 border border-violet-500/25 rounded-3xl mb-1">
+                        <i class="fa-solid fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-extrabold text-white">Quiz de Repàs Curricular — 4t d'ESO</h3>
+                        <p class="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+                            Avalua el teu progrés responent a aquest test de 10 preguntes redactades d'acord amb els paràmetres curriculars de la LOMLOE. Tindràs explicacions i justificacions en temps real a cada encert o error.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 border border-slate-800/80 rounded-2xl max-w-md mx-auto grid grid-cols-2 gap-3 text-left">
+                        <div class="p-2">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">Total d'exercicis</span>
+                            <span class="text-sm font-bold text-white">10 Preguntes</span>
+                        </div>
+                        <div class="p-2">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">Competències</span>
+                            <span class="text-sm font-bold text-white">Àlgebra, Geometria, Probabilitat, Estadística i Funcions</span>
+                        </div>
+                    </div>
+
+                    <button onclick="startQuiz()" class="bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs py-3.5 px-8 rounded-xl transition-all shadow-lg shadow-violet-600/15 hover:shadow-violet-600/30">
+                        Començar l'Autoavaluació Activa
+                    </button>
+                </div>
+
+                <!-- Pantalla del Quiz Actiu -->
+                <div id="quiz-active" class="hidden space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase">
+                            Pregunta <span id="quiz-index">1</span> de 10
+                        </span>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[10px] bg-slate-950 px-2 py-0.5 rounded text-slate-400 font-bold">
+                                Encerts: <span id="quiz-correct-count" class="text-emerald-400">0</span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full bg-slate-950 rounded-full h-1.5 overflow-hidden border border-slate-800/80">
+                        <div id="quiz-progress-bar" class="bg-gradient-to-r from-violet-500 to-indigo-500 h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800/60 p-5 rounded-2xl space-y-3">
+                        <span class="px-2 py-0.5 text-[8px] font-bold uppercase rounded bg-violet-500/10 text-violet-400 border border-violet-500/25" id="question-category">Àlgebra</span>
+                        <h4 class="text-base font-bold text-slate-100 leading-relaxed" id="question-text">
+                            Aquesta és la pregunta matemàtica?
+                        </h4>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3" id="quiz-options">
+                        <!-- Opcions generades dinàmicament -->
+                    </div>
+
+                    <!-- Explicació i feedback pedagògic -->
+                    <div id="quiz-feedback" class="hidden bg-slate-950 border p-5 rounded-2xl space-y-3 transform scale-95 opacity-0 transition-all duration-300">
+                        <div class="flex items-center space-x-2.5">
+                            <div id="feedback-icon-container" class="w-7 h-7 rounded-full flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase" id="feedback-title">Resposta Correcta!</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed" id="feedback-explanation">
+                            Aquesta és la justificació pedagògica que ajuda l'alumnat a entendre el perquè de la resposta correcta.
+                        </p>
+                        <button onclick="nextQuestion()" class="w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2.5 rounded-xl transition-all border border-slate-700/60 flex items-center justify-center space-x-1.5">
+                            <span>Següent pregunta</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla de Resultats Finals -->
+                <div id="quiz-results" class="hidden text-center space-y-6 py-4">
+                    <div class="inline-flex p-4 bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 rounded-3xl mb-1">
+                        <i class="fa-solid fa-award text-3xl"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-extrabold text-white">Autoavaluació Completada!</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+                            Has respost totes les preguntes. Aquí tens l'anàlisi de resultats i l'estat d'assoliment de competències segons el model didàctic.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+                        <div class="bg-slate-950 p-4 border border-slate-800/80 rounded-2xl">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">Nota final</span>
+                            <span class="text-xl font-extrabold text-white" id="results-score">8.0 / 10</span>
+                        </div>
+                        <div class="bg-slate-950 p-4 border border-slate-800/80 rounded-2xl">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">Encerts</span>
+                            <span class="text-xl font-extrabold text-emerald-400" id="results-correct">8</span>
+                        </div>
+                        <div class="bg-slate-950 p-4 border border-slate-800/80 rounded-2xl">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">Assoliment</span>
+                            <span class="text-xl font-extrabold text-indigo-400" id="results-pct">80%</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/40 border border-slate-800/60 p-5 rounded-2xl text-left max-w-md mx-auto space-y-2">
+                        <span class="text-[9px] font-bold tracking-wider text-slate-500 uppercase block">Feedback Competencial</span>
+                        <h4 class="text-xs font-bold text-white" id="results-grade">Excel·lent Nivell d'Assoliment</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed" id="results-grade-desc">
+                            L'alumnat demostra una comprensió sòlida dels conceptes algebraics, de la geometria plana, del raonament estadístic de 4t d'ESO.
+                        </p>
+                    </div>
+
+                    <div class="flex gap-2 justify-center max-w-md mx-auto">
+                        <button onclick="startQuiz()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700/60 text-white font-bold text-xs py-3 px-5 rounded-xl transition-all">
+                            Torna-ho a provar
+                        </button>
+                        <button onclick="navigate('tab-repte')" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs py-3 px-5 rounded-xl transition-all shadow-lg shadow-blue-500/15">
+                            Passar al Repte Final
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: ACTIVITAT 3 — LABORATORI DE DADES -->
+        <section id="tab-dades" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Panell esquerre: Entrades de mostres de dades -->
+                <div class="w-full lg:w-2/5 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-6">
+                    <div class="space-y-1">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-400">Activitat Interactiva 3</span>
+                        <h3 class="text-xl font-bold text-white">Laboratori de Dades</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Introdueix les teves dades d'estudi de forma manual o utilitza una de les mostres predefinides de l'institut.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Valors de la mostra (separats per comes)</label>
+                            <input type="text" id="stats-data-input" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:outline-none rounded-xl p-3 text-sm text-white font-mono" value="12, 15, 12, 18, 14, 15, 12, 20, 16, 15">
+                            <span class="text-[10px] text-slate-500 block leading-tight">Separa amb comes: <code class="font-mono text-emerald-400">10, 14, 14, 16, 18, 20</code></span>
+                        </div>
+
+                        <!-- Plantilles curriculars predefinides -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Carrega una mostra d'exemple per a l'aula</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="loadStatsPreset('heights')" class="py-2 px-2.5 text-left text-[11px] font-medium rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-950/80 hover:bg-slate-950 text-slate-300 transition-all truncate flex items-center gap-1.5">
+                                    <i class="fa-solid fa-arrows-up-down text-emerald-500 text-[10px]"></i>
+                                    <span>Alçades de l'aula (m)</span>
+                                </button>
+                                <button onclick="loadStatsPreset('grades')" class="py-2 px-2.5 text-left text-[11px] font-medium rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-950/80 hover:bg-slate-950 text-slate-300 transition-all truncate flex items-center gap-1.5">
+                                    <i class="fa-solid fa-graduation-cap text-indigo-400 text-[10px]"></i>
+                                    <span>Qualificacions de Mates</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button onclick="calculateStatistics()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/10 hover:shadow-emerald-600/25 transition-all duration-200 flex items-center justify-center space-x-1.5">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Calcular paràmetres i actualitzar</span>
+                        </button>
+                    </div>
+
+                    <!-- Estadístics calculats de forma dinàmica -->
+                    <div class="bg-slate-950 p-4 border border-slate-800/80 rounded-2xl space-y-3">
+                        <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block border-b border-slate-800 pb-2">Resultats del Càlcul Estadístic</span>
+                        
+                        <div class="grid grid-cols-2 gap-3.5 text-center">
+                            <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800/60">
+                                <span class="text-[9px] text-slate-400 block uppercase">Mitjana (<span class="font-mono text-emerald-400">x̄</span>)</span>
+                                <span class="text-base font-extrabold text-white" id="stat-mean">14.90</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800/60">
+                                <span class="text-[9px] text-slate-400 block uppercase">Mediana (<span class="font-mono text-emerald-400">Me</span>)</span>
+                                <span class="text-base font-extrabold text-white" id="stat-median">15.00</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800/60">
+                                <span class="text-[9px] text-slate-400 block uppercase">Moda (<span class="font-mono text-emerald-400">Mo</span>)</span>
+                                <span class="text-xs font-extrabold text-white leading-5 block h-6 overflow-hidden text-ellipsis whitespace-nowrap" id="stat-mode">12.00</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800/60">
+                                <span class="text-[9px] text-slate-400 block uppercase">Rang (<span class="font-mono text-emerald-400">R</span>)</span>
+                                <span class="text-base font-extrabold text-white" id="stat-range">8.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panell dret: Histograma/Diagrama de barres a Canvas -->
+                <div class="flex-1 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between h-[520px]">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Representació de la Distribució (Histograma)</span>
+                        </div>
+                        <span class="text-[9px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full font-bold">Dibuix Automatitzat</span>
+                    </div>
+
+                    <div class="flex-1 w-full bg-slate-950 border border-slate-800 rounded-xl overflow-hidden relative">
+                        <canvas id="stats-canvas" class="block w-full h-full"></canvas>
+                    </div>
+
+                    <div class="mt-3 text-left text-[11px] text-slate-400 bg-slate-950/40 p-3 rounded-xl leading-relaxed">
+                        <span class="text-slate-300 font-bold block mb-1">Guia d'interpretació estadística:</span>
+                        Aquest gràfic representa els valors introduïts ordenats en un histograma de freqüències absolutes. L'eix horitzontal mostra les categories o nombres identificats, i l'eix vertical indica el nombre de vegades que es repeteixen (<span class="italic font-mono">f_i</span>).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ACTIVITAT 4 — REPTE DE MODELITZACIÓ FINAL -->
+        <section id="tab-repte" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 border border-slate-800 p-6 md:p-8 rounded-2xl">
+                <div class="max-w-3xl space-y-3">
+                    <span class="px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full inline-block">Proposta LOMLOE - Resolució de Problemes Reals</span>
+                    <h3 class="text-2xl font-extrabold text-white">El Repte de l'Aigua Sostenible</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        En episodis de sequera severa, els embassaments perden aigua per evaporació natural i consum regulat segons un model analític de decreixement combinat:
+                    </p>
+                    <div class="p-4 bg-slate-950 rounded-xl text-center max-w-sm mx-auto border border-slate-800">
+                        <span class="text-[9px] text-slate-500 block uppercase font-bold">Equació Matemàtica de l'Embassament</span>
+                        <code class="text-base font-extrabold text-emerald-400 font-mono">C(t) = C₀ · (0.92)ᵗ - 5t</code>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        On <code class="text-slate-300 font-mono">C(t)</code> és la capacitat d'aigua restant en hm³, <code class="text-slate-300 font-mono">C₀</code> és el volum inicial d'aigua emmagatzemat, i <code class="text-slate-300 font-mono">t</code> és el temps d'evolució expressat en mesos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Simulador i autoavaluació del repte -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Simulador Hidrològic -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-5 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Simulador Hidrològic del Model</h4>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-slate-300">Capacitat Inicial de l'Aigua (<span class="font-mono text-emerald-400">C₀</span>):</span>
+                                    <span class="font-mono bg-slate-800 px-2 py-0.5 rounded text-white font-bold" id="val-repte-c">100 hm³</span>
+                                </div>
+                                <input type="range" id="slider-repte-c" min="50" max="250" step="10" value="100" oninput="runWaterSimulation()" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-slate-300">Temps Transcorregut (<span class="font-mono text-emerald-400">t</span> en mesos):</span>
+                                    <span class="font-mono bg-slate-800 px-2 py-0.5 rounded text-white font-bold" id="val-repte-t">6 mesos</span>
+                                </div>
+                                <input type="range" id="slider-repte-t" min="1" max="18" step="1" value="6" oninput="runWaterSimulation()" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                            </div>
+                        </div>
+
+                        <!-- Càlcul de previsió en temps real -->
+                        <div class="bg-slate-950 p-4 border border-slate-800 rounded-xl space-y-2 text-center">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">Previsió calculada pel model per a t = <span id="sim-text-t">6</span> mesos</span>
+                            <div class="text-xl font-extrabold text-white font-mono" id="sim-result-capacity">
+                                42.11 hm³
+                            </div>
+                            <p class="text-[10px] text-slate-400 font-semibold" id="sim-warning-text">
+                                L'embassament es troba en alerta per sequera moderada (42% de capacitat).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-[10px] text-slate-500 bg-slate-950/40 p-3 rounded-xl border border-slate-800">
+                        <b>Pregunta per a la reflexió a classe:</b> Compara la velocitat de pèrdua d'aigua entre els primers 3 mesos i l'últim tram. Creus que el model és exponencial pur o lineal pur? Com influeix cada terme?
+                    </div>
+                </div>
+
+                <!-- Formulari d'autoavaluació -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between space-y-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Avaluació de l'Anàlisi de l'Embassament</h4>
+                        </div>
+
+                        <div class="space-y-3">
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Respon les preguntes següents utilitzant les estimacions en temps real de l'eina de l'esquerra (estableix la capacitat inicial a <b class="text-slate-200 font-mono">C₀ = 100 hm³</b>):
+                            </p>
+
+                            <!-- Exercici 1 -->
+                            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                                <label class="block text-xs font-bold text-slate-200 leading-snug">
+                                    1. Quina és la capacitat restant exacta quan es compleix un any sencer de sequera (t = 12 mesos)?
+                                </label>
+                                <select id="challenge-q1" class="w-full bg-slate-900 border border-slate-850 focus:border-blue-500 text-xs p-2 rounded-lg text-slate-300">
+                                    <option value="none">-- Tria la teva resposta --</option>
+                                    <option value="err1">Aproximadament 50.12 hm³</option>
+                                    <option value="correct">Aproximadament 0.00 hm³ (L'embassament s'asseca completament abans!)</option>
+                                    <option value="err2">Aproximadament 36.77 hm³</option>
+                                </select>
+                            </div>
+
+                            <!-- Exercici 2 -->
+                            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                                <label class="block text-xs font-bold text-slate-200 leading-snug">
+                                    2. Com es comporta la corba de disminució en el tram inicial del temps?
+                                </label>
+                                <select id="challenge-q2" class="w-full bg-slate-900 border border-slate-850 focus:border-blue-500 text-xs p-2 rounded-lg text-slate-300">
+                                    <option value="none">-- Tria la teva resposta --</option>
+                                    <option value="correct">Decreix ràpidament per l'impacte de la pèrdua combinada exponencial i lineal</option>
+                                    <option value="err1">Es manté exactament estable a causa de les pluges simulades</option>
+                                    <option value="err2">Té un creixement lent en forma de paràbola orientada cap amunt</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="validateChallengeAnswers()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-3 px-4 rounded-xl transition-all flex items-center justify-center space-x-1">
+                        <i class="fa-solid fa-clipboard-check mr-1"></i>
+                        <span>Validar respostes del repte</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enllaços a recursos recomanats -->
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+                <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <i class="fa-solid fa-up-right-from-square text-blue-500"></i> Recursos Digitals Recomanats pel Projecte
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="https://www.desmos.com" target="_blank" class="p-4 bg-slate-950 border border-slate-800 hover:border-blue-500/30 rounded-xl flex items-start space-x-3 transition-all group">
+                        <div class="text-blue-400 group-hover:text-blue-300 text-lg"><i class="fa-solid fa-calculator"></i></div>
+                        <div>
+                            <h5 class="text-xs font-bold text-white group-hover:text-blue-300">Desmos</h5>
+                            <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">Calculadora gràfica de fàcil manipulació per a l'aula.</p>
+                        </div>
+                    </a>
+                    <a href="https://www.geogebra.org" target="_blank" class="p-4 bg-slate-950 border border-slate-800 hover:border-blue-500/30 rounded-xl flex items-start space-x-3 transition-all group">
+                        <div class="text-emerald-400 group-hover:text-emerald-300 text-lg"><i class="fa-solid fa-shapes"></i></div>
+                        <div>
+                            <h5 class="text-xs font-bold text-white group-hover:text-emerald-300">GeoGebra</h5>
+                            <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">Eina clau per a la representació geomètrica i funcional.</p>
+                        </div>
+                    </a>
+                    <a href="https://ca.khanacademy.org" target="_blank" class="p-4 bg-slate-950 border border-slate-800 hover:border-blue-500/30 rounded-xl flex items-start space-x-3 transition-all group">
+                        <div class="text-amber-400 group-hover:text-amber-300 text-lg"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div>
+                            <h5 class="text-xs font-bold text-white group-hover:text-amber-300">Khan Academy</h5>
+                            <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">Plataforma educativa amb exercitació interactiva guiada.</p>
+                        </div>
+                    </a>
+                    <a href="https://cesire.cat" target="_blank" class="p-4 bg-slate-950 border border-slate-800 hover:border-blue-500/30 rounded-xl flex items-start space-x-3 transition-all group">
+                        <div class="text-violet-400 group-hover:text-violet-300 text-lg"><i class="fa-solid fa-bookmark"></i></div>
+                        <div>
+                            <h5 class="text-xs font-bold text-white group-hover:text-violet-300">CESIRE</h5>
+                            <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">Materials didàctics de recerca del medi de la Generalitat.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: RACÓ DEL DOCENT (Toni Rentero Martin) -->
+        <section id="tab-docent" class="tab-content hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-2xl space-y-6">
+                <!-- Context acadèmic -->
+                <div class="flex flex-col md:flex-row gap-5 items-start justify-between border-b border-slate-800 pb-5">
+                    <div class="space-y-1.5">
+                        <span class="px-2 py-0.5 text-[8px] font-bold uppercase rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/25">Model de Projecte LOMLOE</span>
+                        <h3 class="text-xl font-bold text-white">Racó del Docent — Toni Rentero Martin</h3>
+                        <p class="text-xs text-slate-400">
+                            Exposició tècnica i reflexions pedagògiques relatives al desenvolupament de recursos educatius en la matèria de Matemàtiques de 4t d'ESO.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 px-4 py-2.5 rounded-xl text-xs space-y-0.5 shrink-0">
+                        <p class="text-slate-400">Curs escolar: <b class="text-white">2026/2027</b></p>
+                        <p class="text-slate-400">Tipus de centre: <b class="text-white">Institut Públic d'E.S.</b></p>
+                    </div>
+                </div>
+
+                <!-- Explicació de codi requerida a la memòria -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-code text-blue-500"></i> Explicació del Fragment de Programació Clau (Syllabus §7)
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        D'acord amb la memòria metodològica, la interactivitat de l'Explorador de Funcions s'articula mitjançant l'escoltador d'esdeveniments d'entrada actiu del navegador:
+                    </p>
+                    <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800 font-mono text-[11px]">
+                        <div class="bg-slate-900 px-4 py-2 text-[10px] text-slate-500 font-semibold border-b border-slate-800/80 flex items-center justify-between">
+                            <span>codi_interactiu_de_graficació.js</span>
+                            <span class="text-emerald-400">Vanilla JS</span>
+                        </div>
+                        <pre class="p-4 text-slate-300 overflow-x-auto"><code>slider.addEventListener("input", () => dibuixaFuncio());</code></pre>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed italic">
+                        <b>Justificació didàctica del codi:</b> En programar l'escoltador d'esdeveniments <code class="text-blue-300">input</code>, es genera un bucle de realimentació instantani (<i>feedback loop</i>). Quan l'estudiant llisca el control, el navegador executa immediatament la lògica de dibuix del Canvas sense haver de recarregar la pàgina. Això permet que el cervell de l'alumne rebi una representació dinàmica immediata del canvi de pendent <code class="text-blue-300">a</code>, tancament de curvatura <code class="text-blue-300">b</code> o l'asímptota d'una funció.
+                    </p>
+                </div>
+
+                <!-- Reflexions del professorat -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-3">
+                    <div class="p-5 bg-slate-950/40 border border-slate-800 rounded-xl space-y-2">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-400 block">Què s'ha après?</span>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            L'adopció del <i>vibe coding</i> dóna un potencial increïble als docents. La intel·ligència artificial ens descarrega de la tasca mecànica d'escriure codi pur de renderització de píxels, permetent-nos concentrar-nos en el disseny d'itineraris d'aprenentatge.
+                        </p>
+                    </div>
+                    <div class="p-5 bg-slate-950/40 border border-slate-800 rounded-xl space-y-2">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-rose-400 block">Dificultats Resoltes</span>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Representar models infinits de coordenades cartesianes en superfícies finites de píxels, i adaptar el comportament matemàtic perquè les dades de l'usuari no puguin generar errors de càlcul (com bases exponencials negatives).
+                        </p>
+                    </div>
+                    <div class="p-5 bg-slate-950/40 border border-slate-800 rounded-xl space-y-2">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-blue-400 block">Alineació LOMLOE</span>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Abordem de manera decidida les competències específiques de Matemàtiques a 4t d'ESO: la resolució de problemes, la connexió i modelització (amb l'explorador gràfic), i l'assoliment del pensament computacional de forma tangible.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Peu de pàgina curricular -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 px-6 py-4 text-xs text-slate-500 mt-6 shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+            <span>© 2026 Les Matemàtiques en Acció. Allotjat a GitHub Pages • Desenvolupat amb vibe coding.</span>
+            <div class="flex items-center space-x-3.5">
+                <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-[10px] text-slate-400 font-semibold uppercase">Educació Pública</span>
+                <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-[10px] text-slate-400 font-semibold uppercase">LOMLOE 4t d'ESO</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificacions elegants en pantalla (Toasts) -->
+    <div id="toast-message" class="fixed bottom-6 right-6 bg-slate-900 border border-slate-800 text-slate-100 px-4 py-3 rounded-xl shadow-xl shadow-black/50 z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-2 text-xs">
+        <span id="toast-icon" class="text-emerald-400"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toast-text" class="font-medium">Missatge d'informació de prova!</span>
+    </div>
+
+    <!-- Lògica de programació en JavaScript -->
+    <script>
+        // Estat global de l'aplicació interactiva
+        const state = {
+            functionType: 'linear', 
+            coefs: {
+                a: 1.0,
+                b: 0.0,
+                c: 0.0
+            },
+            statsData: [12, 15, 12, 18, 14, 15, 12, 20, 16, 15],
+            quizActive: false,
+            currentQuestionIdx: 0,
+            correctCount: 0,
+            quizQuestions: [
+                {
+                    category: "Àlgebra & Equacions",
+                    question: "Quina és la solució de l'equació de segon grau x² - 5x + 6 = 0?",
+                    options: [
+                        { text: "x = 1 i x = 6", correct: false },
+                        { text: "x = 2 i x = 3", correct: true },
+                        { text: "x = -2 i x = -3", correct: false },
+                        { text: "No té solucions en els nombres reals", correct: false }
+                    ],
+                    explanation: "Fent servir la fórmula general o la descomposició en factors obtenim (x-2)(x-3)=0. Per tant, els dos punts on la paràbola talla l'eix de les X són x=2 i x=3."
+                },
+                {
+                    category: "Funcions & Gràfics",
+                    question: "Com influeix el signe del coeficient 'a' en una funció quadràtica y = ax² + bx + c?",
+                    options: [
+                        { text: "Determina si la paràbola té la seva ordenada a l'origen positiva o negativa.", correct: false },
+                        { text: "Determina la curvatura: si és positiu, la paràbola està oberta cap amunt (còncava); si és negatiu, cap avall (convexa).", correct: true },
+                        { text: "Defineix la inclinació del pendent en el punt inicial del tall de la recta asímptota.", correct: false },
+                        { text: "No té cap influència en la curvatura de la línia gràfica.", correct: false }
+                    ],
+                    explanation: "El coeficient de segon grau 'a' defineix la curvatura de la paràbola. Si a > 0, té forma de somriure (còncava); si a < 0, té forma d'U invertida (convexa)."
+                },
+                {
+                    category: "Probabilitat",
+                    question: "En una baralla espanyola de 40 cartes, quina és la probabilitat (regla de Laplace) d'extreure una figura (Sota, Cavall o Rei)?",
+                    options: [
+                        { text: "3 / 10", correct: true },
+                        { text: "1 / 4", correct: false },
+                        { text: "12 / 10", correct: false },
+                        { text: "3 / 40", correct: false }
+                    ],
+                    explanation: "Hi ha 3 figures per cada coll (oros, copes, espases, bastos), la qual cosa fa un total de 12 figures favorables sobre 40 possibles. Simplificant la fracció: 12/40 = 3/10 (un 30% de probabilitat)."
+                },
+                {
+                    category: "Estadística",
+                    question: "Si tenim el conjunt de dades [10, 12, 12, 15, 21]. Quina és la Mediana d'aquesta distribució?",
+                    options: [
+                        { text: "12", correct: true },
+                        { text: "15", correct: false },
+                        { text: "14", correct: false },
+                        { text: "10", correct: false }
+                    ],
+                    explanation: "La mediana és el valor que ocupa la posició central quan les dades estan ordenades. En aquest conjunt de 5 valors, el tercer nombre és 12, separant el conjunt en dues parts iguals."
+                },
+                {
+                    category: "Geometria",
+                    question: "Calcula la hipotenusa d'un triangle rectangle si els seus dos catets fan 6 cm i 8 cm d'alçada.",
+                    options: [
+                        { text: "14 cm", correct: false },
+                        { text: "10 cm", correct: true },
+                        { text: "12 cm", correct: false },
+                        { text: "9.5 cm", correct: false }
+                    ],
+                    explanation: "Segons el Teorema de Pitàgores, h² = c₁² + c₂² = 6² + 8² = 36 + 64 = 100. Fent l'arrel quadrada de 100, obtenim una hipotenusa d'exactament 10 cm."
+                },
+                {
+                    category: "Funcions & Gràfics",
+                    question: "Quina característica geomètrica té la funció exponencial y = 2ˣ?",
+                    options: [
+                        { text: "Té una asímptota horitzontal a l'eix Y i mai pot agafar valors negatius de x.", correct: false },
+                        { text: "Té una asímptota horitzontal a y = 0 per a valors de x molt negatius, i creix molt ràpidament a la dreta.", correct: true },
+                        { text: "Sempre és una recta horitzontal contínua que passa pel punt (0,2).", correct: false },
+                        { text: "Té forma de paràbola perfectament simètrica respecte a l'eix horitzontal.", correct: false }
+                    ],
+                    explanation: "Com que la base és major que 1 (base=2), la funció experimenta un creixement exponencial. A mesura que x disminueix cap a menys infinit, y s'apropa a 0 (asímptota horitzontal)."
+                },
+                {
+                    category: "Àlgebra & Equacions",
+                    question: "Un sistema d'equacions lineals amb dues incògnites que no té cap solució (rectes paral·leles al pla) s'anomena:",
+                    options: [
+                        { text: "Sistema Compatible Determinat (SCD)", correct: false },
+                        { text: "Sistema Incompatible (SI)", correct: true },
+                        { text: "Sistema Compatible Indeterminat (SCI)", correct: false },
+                        { text: "Sistema de Geometria Homogènia", correct: false }
+                    ],
+                    explanation: "Si dues rectes en un pla són perfectament paral·leles, no es tallen en cap punt, el qual significa que el sistema no té solució i s'anomena Sistema Incompatible."
+                },
+                {
+                    category: "Geometria & Trigonometria",
+                    question: "En un triangle rectangle, quina és la raó trigonomètrica que es calcula dividint el catet oposat entre la hipotenusa?",
+                    options: [
+                        { text: "Cosinus (cos)", correct: false },
+                        { text: "Sinus (sin)", correct: true },
+                        { text: "Tangent (tan)", correct: false },
+                        { text: "Secant (sec)", correct: false }
+                    ],
+                    explanation: "La definició del sinus d'un angle α en un triangle rectangle és la proporció existent entre la longitud del catet oposat a l'angle i la hipotenusa."
+                },
+                {
+                    category: "Estadística",
+                    question: "Quina diferència hi ha entre la freqüència absoluta (f_i) i la freqüència relativa (h_i) d'una mostra?",
+                    options: [
+                        { text: "La freqüència absoluta és el nombre total de dades i la relativa és la mitjana ponderada.", correct: false },
+                        { text: "La freqüència absoluta és el nombre de vegades que es repeteix la dada, i la relativa és la proporció respecte al total (f_i / N).", correct: true },
+                        { text: "La freqüència absoluta es calcula amb graus de circumferència i la relativa en percentatges.", correct: false },
+                        { text: "Són exactament el mateix valor de freqüència escrit en forma de fracció decimal.", correct: false }
+                    ],
+                    explanation: "La freqüència absoluta compta el nombre exacte d'ocurrències d'una dada. La freqüència relativa normalitza aquest valor dividint-lo entre el total de la mostra per veure el seu pes relatiu."
+                },
+                {
+                    category: "Probabilitat",
+                    question: "Si tirem dos daus comuns de sis cares cadascun. Quina és la suma més probable que podem obtenir al sumar les seves dues puntuacions?",
+                    options: [
+                        { text: "12", correct: false },
+                        { text: "7", correct: true },
+                        { text: "6 i 8 amb la mateixa probabilitat", correct: false },
+                        { text: "2 (Suma dels dos uns)", correct: false }
+                    ],
+                    explanation: "La suma 7 té el major nombre de combinacions possibles en un espai de 36 combinacions: (1,6), (2,5), (3,4), (4,3), (5,2) i (6,1). Això li dóna una probabilitat de 6/36 = 1/6 (uns 16.7%)."
+                }
+            ]
+        };
+
+        // API d'àudio nativa per donar resposta auditiva manipulativa a l'alumne
+        const audioSynth = {
+            ctx: null,
+            init() {
+                try {
+                    window.AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                } catch(e) {
+                    console.log("Web Audio API no suportat en aquest navegador.");
+                }
+            },
+            playTone(freq, type, duration) {
+                if (!this.ctx) this.init();
+                if (!this.ctx) return;
+                
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    osc.type = type || 'sine';
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+
+                    gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch(e) {
+                    console.error("Error en l'àudio", e);
+                }
+            },
+            playCorrect() {
+                this.playTone(523.25, 'triangle', 0.15); // C5
+                setTimeout(() => this.playTone(659.25, 'triangle', 0.25), 100); // E5
+            },
+            playIncorrect() {
+                this.playTone(220, 'sawtooth', 0.3); // A3
+            },
+            playTriumph() {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        this.playTone(freq, 'sine', 0.5);
+                    }, idx * 120);
+                });
+            },
+            playClick() {
+                this.playTone(1000, 'sine', 0.05);
+            }
+        };
+
+        window.onload = function() {
+            setFunctionType('linear');
+            calculateStatistics();
+            runWaterSimulation();
+            
+            // Redibuixat correcte en canviar la pantalla del mòbil/tauleta
+            window.addEventListener('resize', () => {
+                drawExplorerFunction();
+                drawStatsChart();
+            });
+
+            const canvas = document.getElementById('function-canvas');
+            canvas.addEventListener('mousemove', handleCanvasMouseMove);
+            canvas.addEventListener('mouseleave', () => {
+                document.getElementById('canvas-coordinates').classList.add('hidden');
+            });
+        };
+
+        // Navegació de pestanyes interactives (SPA)
+        function navigate(tabId) {
+            audioSynth.playClick();
+
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(el => el.classList.add('hidden'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+
+            const btns = document.querySelectorAll('.nav-btn');
+            btns.forEach(btn => {
+                btn.className = "nav-btn px-4 py-2 text-xs font-semibold rounded-lg transition-all text-slate-400 hover:text-white flex items-center space-x-1.5";
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "nav-btn px-4 py-2 text-xs font-bold rounded-lg transition-all text-blue-400 bg-slate-950 border border-slate-800 shadow-sm flex items-center space-x-1.5";
+            }
+
+            if (tabId === 'tab-funcions') {
+                setTimeout(drawExplorerFunction, 100);
+            } else if (tabId === 'tab-dades') {
+                setTimeout(drawStatsChart, 100);
+            }
+        }
+
+        function setFunctionType(type) {
+            state.functionType = type;
+            
+            const btns = ['linear', 'quadratic', 'exponential'];
+            btns.forEach(b => {
+                const btn = document.getElementById(`btn-func-${b}`);
+                if (b === type) {
+                    btn.className = "py-2.5 px-3 text-xs font-bold rounded-xl border transition-all text-white bg-blue-600/20 border-blue-500/40";
+                } else {
+                    btn.className = "py-2.5 px-3 text-xs font-bold rounded-xl border transition-all text-slate-400 border-slate-800 hover:border-slate-700 bg-slate-950";
+                }
+            });
+
+            if (type === 'linear') {
+                document.getElementById('coef-container-c').classList.add('hidden');
+                document.getElementById('anal-vertex-row').classList.add('hidden');
+                document.getElementById('anal-asymptote-row').classList.add('hidden');
+                document.getElementById('anal-x-intercept-row').classList.remove('hidden');
+                
+                document.getElementById('label-slider-a').innerHTML = "Pendent (<span class='text-blue-400 font-mono italic'>m</span> o <span class='text-blue-400 font-mono italic'>a</span>):";
+                document.getElementById('label-slider-b').innerHTML = "Ordenada a l'origen (<span class='text-blue-400 font-mono italic'>n</span> o <span class='text-blue-400 font-mono italic'>b</span>):";
+                
+                state.coefs.a = 1.0;
+                state.coefs.b = 0.0;
+            } else if (type === 'quadratic') {
+                document.getElementById('coef-container-c').classList.remove('hidden');
+                document.getElementById('anal-vertex-row').classList.remove('hidden');
+                document.getElementById('anal-asymptote-row').classList.add('hidden');
+                document.getElementById('anal-x-intercept-row').classList.remove('hidden');
+                
+                document.getElementById('label-slider-a').innerHTML = "Coeficient de segon grau (<span class='text-blue-400 font-mono italic'>a</span>):";
+                document.getElementById('label-slider-b').innerHTML = "Coeficient de primer grau (<span class='text-blue-400 font-mono italic'>b</span>):";
+                
+                state.coefs.a = 1.0;
+                state.coefs.b = 0.0;
+                state.coefs.c = -2.0;
+            } else if (type === 'exponential') {
+                document.getElementById('coef-container-c').classList.add('hidden');
+                document.getElementById('anal-vertex-row').classList.add('hidden');
+                document.getElementById('anal-asymptote-row').classList.remove('hidden');
+                document.getElementById('anal-x-intercept-row').classList.add('hidden');
+                
+                document.getElementById('label-slider-a').innerHTML = "Base exponencial (<span class='text-blue-400 font-mono italic'>a</span>):";
+                document.getElementById('label-slider-b').innerHTML = "Multiplicador (<span class='text-blue-400 font-mono italic'>b</span> o <span class='text-blue-400 font-mono italic'>k</span>):";
+                
+                state.coefs.a = 2.0; 
+                state.coefs.b = 1.0; 
+            }
+
+            syncFunctionSliders();
+            updateFunctionAnalysis();
+            drawExplorerFunction();
+        }
+
+        function syncFunctionSliders() {
+            document.getElementById('slider-a').value = state.coefs.a;
+            document.getElementById('slider-b').value = state.coefs.b;
+            document.getElementById('slider-c').value = state.coefs.c;
+
+            document.getElementById('val-a').innerText = Number(state.coefs.a).toFixed(1);
+            document.getElementById('val-b').innerText = Number(state.coefs.b).toFixed(1);
+            document.getElementById('val-c').innerText = Number(state.coefs.c).toFixed(1);
+        }
+
+        function handleSliderChange(coef) {
+            const val = parseFloat(document.getElementById(`slider-${coef}`).value);
+            state.coefs[coef] = val;
+            document.getElementById(`val-${coef}`).innerText = val.toFixed(1);
+
+            updateFunctionAnalysis();
+            drawExplorerFunction();
+        }
+
+        function resetFunctionSliders() {
+            audioSynth.playClick();
+            if (state.functionType === 'linear') {
+                state.coefs = { a: 1, b: 0, c: 0 };
+            } else if (state.functionType === 'quadratic') {
+                state.coefs = { a: 1, b: 0, c: -2 };
+            } else {
+                state.coefs = { a: 2, b: 1, c: 0 };
+            }
+            syncFunctionSliders();
+            updateFunctionAnalysis();
+            drawExplorerFunction();
+        }
+
+        function updateFunctionAnalysis() {
+            const a = state.coefs.a;
+            const b = state.coefs.b;
+            const c = state.coefs.c;
+
+            let formula = "";
+            let yInterceptText = "";
+            let xInterceptText = "";
+
+            if (state.functionType === 'linear') {
+                formula = `y = ${a.toFixed(2)}x ${b >= 0 ? '+' : ''} ${b.toFixed(2)}`;
+                yInterceptText = `(0, ${b.toFixed(2)})`;
+
+                if (a !== 0) {
+                    const root = -b / a;
+                    xInterceptText = `(${root.toFixed(2)}, 0)`;
+                } else {
+                    xInterceptText = b === 0 ? "Tot l'eix X (Recta coincident)" : "No en té (Recta paral·lela)";
+                }
+
+            } else if (state.functionType === 'quadratic') {
+                formula = `y = ${a.toFixed(2)}x² ${b >= 0 ? '+' : ''} ${b.toFixed(2)}x ${c >= 0 ? '+' : ''} ${c.toFixed(2)}`;
+                yInterceptText = `(0, ${c.toFixed(2)})`;
+
+                if (a !== 0) {
+                    const vx = -b / (2 * a);
+                    const vy = a * (vx * vx) + b * vx + c;
+                    document.getElementById('anal-vertex').innerText = `(${vx.toFixed(2)}, ${vy.toFixed(2)})`;
+                }
+
+                if (a !== 0) {
+                    const discriminant = (b * b) - (4 * a * c);
+                    if (discriminant > 0) {
+                        const r1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+                        const r2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+                        xInterceptText = `(${r1.toFixed(1)}, 0) i (${r2.toFixed(1)}, 0)`;
+                    } else if (discriminant === 0) {
+                        const r = -b / (2 * a);
+                        xInterceptText = `(${r.toFixed(1)}, 0)`;
+                    } else {
+                        xInterceptText = "Cap tall real (Arrels complexes)";
+                    }
+                } else {
+                    xInterceptText = "Recta lineal pura";
+                }
+
+            } else if (state.functionType === 'exponential') {
+                let base = a;
+                if (base <= 0) base = 0.1;
+                formula = `y = ${b.toFixed(2)} · (${base.toFixed(1)})ˣ`;
+                yInterceptText = `(0, ${b.toFixed(2)})`;
+                document.getElementById('anal-asymptote').innerText = "y = 0 (Eix horitzontal X)";
+            }
+
+            document.getElementById('formula-display').innerText = formula;
+            document.getElementById('anal-y-intercept').innerText = yInterceptText;
+            document.getElementById('anal-x-intercept').innerText = xInterceptText;
+        }
+
+        function drawExplorerFunction() {
+            const canvas = document.getElementById('function-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+
+            const width = canvas.width;
+            const height = canvas.height;
+
+            ctx.fillStyle = '#070a13';
+            ctx.fillRect(0, 0, width, height);
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const scale = Math.min(width, height) / 14; 
+
+            // Quadrícula cartesià
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+
+            for (let x = centerX % scale; x < width; x += scale) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+
+            for (let y = centerY % scale; y < height; y += scale) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+
+            // Eixos principals
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2.5;
+
+            // Eix X
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(width, centerY);
+            ctx.stroke();
+
+            // Eix Y
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, height);
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '9px monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+
+            const limitX = Math.ceil(centerX / scale);
+            for (let i = -limitX; i <= limitX; i++) {
+                if (i === 0) continue;
+                const posX = centerX + (i * scale);
+                ctx.fillText(i.toString(), posX, centerY + 5);
+                
+                ctx.beginPath();
+                ctx.moveTo(posX, centerY - 3);
+                ctx.lineTo(posX, centerY + 3);
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            const limitY = Math.ceil(centerY / scale);
+            for (let i = -limitY; i <= limitY; i++) {
+                if (i === 0) continue;
+                const posY = centerY - (i * scale);
+                ctx.fillText(i.toString(), centerX - 6, posY);
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX - 3, posY);
+                ctx.lineTo(centerX + 3, posY);
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'top';
+            ctx.fillText("0", centerX - 4, centerY + 4);
+
+            // Dibuix de la corba activa
+            ctx.beginPath();
+            ctx.strokeStyle = state.functionType === 'exponential' ? '#a78bfa' : '#3b82f6';
+            ctx.lineWidth = 3.5;
+
+            const a = state.coefs.a;
+            const b = state.coefs.b;
+            const c = state.coefs.c;
+
+            let firstPoint = true;
+
+            for (let pixelX = 0; pixelX < width; pixelX++) {
+                const x = (pixelX - centerX) / scale;
+                let y = 0;
+
+                if (state.functionType === 'linear') {
+                    y = (a * x) + b;
+                } else if (state.functionType === 'quadratic') {
+                    y = (a * x * x) + (b * x) + c;
+                } else if (state.functionType === 'exponential') {
+                    let base = a;
+                    if (base <= 0) base = 0.01; 
+                    y = b * Math.pow(base, x);
+                }
+
+                const pixelY = centerY - (y * scale);
+
+                if (pixelY >= -50 && pixelY <= height + 50) {
+                    if (firstPoint) {
+                        ctx.moveTo(pixelX, pixelY);
+                        firstPoint = false;
+                    } else {
+                        ctx.lineTo(pixelX, pixelY);
+                    }
+                } else {
+                    firstPoint = true; 
+                }
+            }
+            ctx.stroke();
+        }
+
+        function handleCanvasMouseMove(event) {
+            const canvas = document.getElementById('function-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const physicalX = event.clientX - rect.left;
+            const physicalY = event.clientY - rect.top;
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = Math.min(canvas.width, canvas.height) / 14;
+
+            const algebraicX = (physicalX - centerX) / scale;
+            const algebraicY = (centerY - physicalY) / scale;
+
+            const tracker = document.getElementById('canvas-coordinates');
+            tracker.classList.remove('hidden');
+            tracker.innerText = `x: ${algebraicX.toFixed(2)}, y: ${algebraicY.toFixed(2)}`;
+        }
+
+        function startQuiz() {
+            audioSynth.playClick();
+            state.quizActive = true;
+            state.currentQuestionIdx = 0;
+            state.correctCount = 0;
+
+            document.getElementById('quiz-splash').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = state.quizQuestions[state.currentQuestionIdx];
+            
+            document.getElementById('quiz-index').innerText = state.currentQuestionIdx + 1;
+            document.getElementById('quiz-correct-count').innerText = state.correctCount;
+            document.getElementById('question-category').innerText = q.category;
+            document.getElementById('question-text').innerText = q.question;
+
+            const pct = ((state.currentQuestionIdx + 1) / 10) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = "hidden bg-slate-950 border p-5 rounded-2xl space-y-3 transform scale-95 opacity-0 transition-all duration-300";
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                optionsContainer.innerHTML += `
+                    <button onclick="handleOptionSelect(${idx})" id="opt-btn-${idx}" class="quiz-option-btn w-full text-left p-4 rounded-xl border border-slate-800 hover:border-violet-500/50 bg-slate-950/80 hover:bg-slate-950 text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-between group">
+                        <span class="leading-relaxed pr-3">${opt.text}</span>
+                        <div class="w-5 h-5 rounded-full border border-slate-800 flex items-center justify-center text-[10px] text-slate-500 group-hover:border-violet-500 shrink-0">
+                            ${idx === 0 ? 'A' : idx === 1 ? 'B' : idx === 2 ? 'C' : 'D'}
+                        </div>
+                    </button>
+                `;
+            });
+        }
+
+        function handleOptionSelect(idx) {
+            const q = state.quizQuestions[state.currentQuestionIdx];
+            const chosen = q.options[idx];
+
+            const optionBtns = document.querySelectorAll('.quiz-option-btn');
+            optionBtns.forEach(btn => btn.disabled = true);
+
+            if (chosen.correct) {
+                state.correctCount++;
+                audioSynth.playCorrect();
+            } else {
+                audioSynth.playIncorrect();
+            }
+
+            q.options.forEach((opt, oIdx) => {
+                const btn = document.getElementById(`opt-btn-${oIdx}`);
+                const bullet = btn.querySelector('div');
+                
+                if (opt.correct) {
+                    btn.className = "quiz-option-btn w-full text-left p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-xs font-bold transition-all flex items-center justify-between shrink-0";
+                    bullet.className = "w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px] shrink-0";
+                    bullet.innerHTML = "<i class='fa-solid fa-check'></i>";
+                } else if (oIdx === idx) {
+                    btn.className = "quiz-option-btn w-full text-left p-4 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 text-xs font-semibold transition-all flex items-center justify-between shrink-0";
+                    bullet.className = "w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[9px] shrink-0";
+                    bullet.innerHTML = "<i class='fa-solid fa-xmark'></i>";
+                } else {
+                    btn.className = "quiz-option-btn w-full text-left p-4 rounded-xl border border-slate-900 bg-slate-950/20 text-slate-500 text-xs font-medium transition-all flex items-center justify-between shrink-0 opacity-50";
+                }
+            });
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const title = document.getElementById('feedback-title');
+            const iconCont = document.getElementById('feedback-icon-container');
+            const explanation = document.getElementById('feedback-explanation');
+
+            if (chosen.correct) {
+                feedbackBox.classList.remove('hidden');
+                setTimeout(() => {
+                    feedbackBox.className = "bg-emerald-950/20 border border-emerald-500/20 p-5 rounded-2xl space-y-3 transform scale-100 opacity-100 transition-all duration-300";
+                }, 20);
+                
+                title.innerText = "Resposta Correcta! Excel·lent anàlisi.";
+                title.className = "text-xs font-bold uppercase text-emerald-400";
+                iconCont.className = "w-7 h-7 rounded-full flex items-center justify-center text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0";
+                iconCont.innerHTML = "<i class='fa-solid fa-check'></i>";
+            } else {
+                feedbackBox.classList.remove('hidden');
+                setTimeout(() => {
+                    feedbackBox.className = "bg-rose-950/20 border border-rose-500/20 p-5 rounded-2xl space-y-3 transform scale-100 opacity-100 transition-all duration-300";
+                }, 20);
+
+                title.innerText = "Resposta Incorrecta. Aprenem de l'error!";
+                title.className = "text-xs font-bold uppercase text-rose-400";
+                iconCont.className = "w-7 h-7 rounded-full flex items-center justify-center text-xs bg-rose-500/10 text-rose-400 border border-rose-500/20 shrink-0";
+                iconCont.innerHTML = "<i class='fa-solid fa-xmark'></i>";
+            }
+
+            explanation.innerText = q.explanation;
+        }
+
+        function nextQuestion() {
+            audioSynth.playClick();
+            if (state.currentQuestionIdx < 9) {
+                state.currentQuestionIdx++;
+                renderQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            audioSynth.playTriumph();
+            state.quizActive = false;
+
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            const score = state.correctCount;
+            document.getElementById('results-score').innerText = `${score.toFixed(1)} / 10`;
+            document.getElementById('results-correct').innerText = score;
+            document.getElementById('results-pct').innerText = `${(score / 10) * 100}%`;
+
+            const gradeEl = document.getElementById('results-grade');
+            const gradeDescEl = document.getElementById('results-grade-desc');
+
+            if (score >= 9) {
+                gradeEl.innerText = "Nivell d'Assoliment Excel·lent";
+                gradeEl.className = "text-xs font-bold text-emerald-400";
+                gradeDescEl.innerText = "Demostres una comprensió excepcional i una competència de raonament logicomatemàtic òptima. Prepara't amb tranquil·litat per a camins de batxillerat cientificotècnic o cicles superiors!";
+            } else if (score >= 7) {
+                gradeEl.innerText = "Nivell d'Assoliment Notable";
+                gradeEl.className = "text-xs font-bold text-blue-400";
+                gradeDescEl.innerText = "Bons resultats! Relaciones correctament els operadors algebraics, representacions de dades i geometria curricular. Continua treballant així.";
+            } else if (score >= 5) {
+                gradeEl.innerText = "Nivell d'Assoliment Suficient";
+                gradeEl.className = "text-xs font-bold text-amber-400";
+                gradeDescEl.innerText = "Coneixements clau aprovats, però s'aconsella tornar a analitzar els gràfics a l'Explorador de Funcions per reforçar els teus punts més febles.";
+            } else {
+                gradeEl.innerText = "Nivell en procés de millora";
+                gradeEl.className = "text-xs font-bold text-rose-400";
+                gradeDescEl.innerText = "Necessites més repàs conceptual. Utilitza els enllaços a Khan Academy, GeoGebra i demana suport addicional al docent a l'aula.";
+            }
+        }
+
+        function calculateStatistics() {
+            const raw = document.getElementById('stats-data-input').value;
+            
+            const parsedArray = raw.split(',')
+                                    .map(v => parseFloat(v.trim()))
+                                    .filter(v => !isNaN(v));
+
+            if (parsedArray.length === 0) {
+                showToast("Si us plau, escriu una llista vàlida de dades separades per comes.", "text-rose-400", "fa-triangle-exclamation");
+                return;
+            }
+
+            state.statsData = parsedArray;
+
+            const sorted = [...parsedArray].sort((x, y) => x - y);
+            const len = sorted.length;
+
+            // 1. Mitjana
+            const sum = sorted.reduce((acc, val) => acc + val, 0);
+            const mean = sum / len;
+
+            // 2. Mediana
+            let median = 0;
+            if (len % 2 === 0) {
+                median = (sorted[len / 2 - 1] + sorted[len / 2]) / 2;
+            } else {
+                median = sorted[Math.floor(len / 2)];
+            }
+
+            // 3. Moda
+            const frequencyMap = {};
+            let maxFreq = 0;
+            let mode = [];
+
+            sorted.forEach(val => {
+                frequencyMap[val] = (frequencyMap[val] || 0) + 1;
+                if (frequencyMap[val] > maxFreq) {
+                    maxFreq = frequencyMap[val];
+                }
+            });
+
+            for (const key in frequencyMap) {
+                if (frequencyMap[key] === maxFreq) {
+                    mode.push(parseFloat(key));
+                }
+            }
+
+            let modeString = "";
+            if (maxFreq === 1) {
+                modeString = "Sense moda definida (f=1)";
+            } else {
+                modeString = mode.map(m => m.toFixed(1)).join(', ');
+            }
+
+            // 4. Rang
+            const range = sorted[len - 1] - sorted[0];
+
+            document.getElementById('stat-mean').innerText = mean.toFixed(2);
+            document.getElementById('stat-median').innerText = median.toFixed(2);
+            document.getElementById('stat-mode').innerText = modeString;
+            document.getElementById('stat-range').innerText = range.toFixed(2);
+
+            drawStatsChart();
+        }
+
+        function loadStatsPreset(key) {
+            audioSynth.playClick();
+            if (key === 'heights') {
+                document.getElementById('stats-data-input').value = "1.65, 1.72, 1.68, 1.81, 1.70, 1.75, 1.65, 1.88, 1.74, 1.70, 1.72, 1.65";
+            } else if (key === 'grades') {
+                document.getElementById('stats-data-input').value = "5.5, 7.0, 4.5, 9.0, 8.5, 6.0, 5.5, 3.0, 7.5, 10.0, 6.0, 7.0, 8.5, 5.5";
+            }
+            calculateStatistics();
+        }
+
+        function drawStatsChart() {
+            const canvas = document.getElementById('stats-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+
+            const width = canvas.width;
+            const height = canvas.height;
+
+            ctx.fillStyle = '#070a13';
+            ctx.fillRect(0, 0, width, height);
+
+            const data = state.statsData;
+            const freqMap = {};
+            data.forEach(v => {
+                freqMap[v] = (freqMap[v] || 0) + 1;
+            });
+
+            const uniqueKeys = Object.keys(freqMap).map(k => parseFloat(k)).sort((a,b) => a-b);
+            const frequencies = uniqueKeys.map(k => freqMap[k]);
+
+            const numBars = uniqueKeys.length;
+            if (numBars === 0) return;
+
+            const marginL = 50;
+            const marginR = 30;
+            const marginB = 40;
+            const marginT = 45;
+
+            const chartW = width - marginL - marginR;
+            const chartH = height - marginB - marginT;
+
+            const maxFreq = Math.max(...frequencies);
+            const scaleY = maxFreq > 0 ? chartH / (maxFreq + 1) : chartH;
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1.5;
+
+            // Eix Y
+            ctx.beginPath();
+            ctx.moveTo(marginL, marginT);
+            ctx.lineTo(marginL, height - marginB);
+            ctx.stroke();
+
+            // Eix X
+            ctx.beginPath();
+            ctx.moveTo(marginL, height - marginB);
+            ctx.lineTo(width - marginR, height - marginB);
+            ctx.stroke();
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+
+            for (let i = 0; i <= maxFreq + 1; i++) {
+                const y = (height - marginB) - (i * scaleY);
+                
+                ctx.strokeStyle = i === 0 ? '#475569' : '#1e293b';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(marginL - 3, y);
+                ctx.lineTo(width - marginR, y);
+                ctx.stroke();
+
+                ctx.fillText(i.toString(), marginL - 8, y);
+            }
+
+            // Dibuix de barres degradades amb disseny premium
+            const barSpacing = 15;
+            const totalSpacing = barSpacing * (numBars - 1);
+            const barW = (chartW - totalSpacing) / numBars;
+
+            uniqueKeys.forEach((key, idx) => {
+                const freq = freqMap[key];
+                const barH = freq * scaleY;
+
+                const x = marginL + (idx * (barW + barSpacing));
+                const y = (height - marginB) - barH;
+
+                const gradient = ctx.createLinearGradient(x, y, x, height - marginB);
+                gradient.addColorStop(0, '#10b981'); 
+                gradient.addColorStop(1, '#047857'); 
+
+                ctx.fillStyle = gradient;
+                
+                const radius = Math.min(6, barW / 3);
+                ctx.beginPath();
+                ctx.moveTo(x, height - marginB);
+                ctx.lineTo(x, y + radius);
+                ctx.quadraticCurveTo(x, y, x + radius, y);
+                ctx.lineTo(x + barW - radius, y);
+                ctx.quadraticCurveTo(x + barW, y, x + barW, y + radius);
+                ctx.lineTo(x + barW, height - marginB);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = '#34d399';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(`f:${freq}`, x + (barW/2), y - 6);
+
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '10px monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillText(key.toString(), x + (barW/2), height - marginB + 8);
+            });
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 9px sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText("f_i (Freqüència absoluta)", marginL - 10, marginT - 25);
+            
+            ctx.textAlign = 'right';
+            ctx.fillText("Valors de dades de la mostra", width - marginR, height - marginB + 24);
+        }
+
+        function runWaterSimulation() {
+            const initialC = parseFloat(document.getElementById('slider-repte-c').value);
+            const timeT = parseFloat(document.getElementById('slider-repte-t').value);
+
+            document.getElementById('val-repte-c').innerText = `${initialC} hm³`;
+            document.getElementById('val-repte-t').innerText = `${timeT} ${timeT === 1 ? 'mes' : 'mesos'}`;
+            document.getElementById('sim-text-t').innerText = timeT;
+
+            // Equació: C(t) = C0 * (0.92)^t - 5t
+            let remaining = (initialC * Math.pow(0.92, timeT)) - (5 * timeT);
+            
+            if (remaining < 0) remaining = 0; 
+
+            const displayCap = document.getElementById('sim-result-capacity');
+            displayCap.innerText = `${remaining.toFixed(2)} hm³`;
+
+            const pct = (remaining / initialC) * 100;
+            const warnText = document.getElementById('sim-warning-text');
+
+            if (remaining === 0) {
+                displayCap.className = "text-xl font-extrabold text-rose-500 font-mono";
+                warnText.innerText = "🚨 Alerta màxima: Sequera total de l'embassament (0.0% de reserves).";
+                warnText.className = "text-[10px] text-rose-400 font-semibold";
+            } else if (pct < 15) {
+                displayCap.className = "text-xl font-extrabold text-red-500 font-mono";
+                warnText.innerText = `⚠️ Estat d'emergència ecològica: reserves crítiques (${pct.toFixed(1)}%).`;
+                warnText.className = "text-[10px] text-red-400 font-semibold";
+            } else if (pct < 45) {
+                displayCap.className = "text-xl font-extrabold text-amber-500 font-mono";
+                warnText.innerText = `⚠️ Alerta preventiva: decrement sever de reserves (${pct.toFixed(1)}%).`;
+                warnText.className = "text-[10px] text-amber-400 font-semibold";
+            } else {
+                displayCap.className = "text-xl font-extrabold text-emerald-400 font-mono";
+                warnText.innerText = `✅ Reserves normals: recurs en estat d'equilibri (${pct.toFixed(1)}%).`;
+                warnText.className = "text-[10px] text-emerald-400 font-semibold";
+            }
+        }
+
+        function validateChallengeAnswers() {
+            const ans1 = document.getElementById('challenge-q1').value;
+            const ans2 = document.getElementById('challenge-q2').value;
+
+            if (ans1 === 'none' || ans2 === 'none') {
+                showToast("S'han de respondre totes dues preguntes del model de l'embassament.", "text-rose-400", "fa-triangle-exclamation");
+                audioSynth.playIncorrect();
+                return;
+            }
+
+            if (ans1 === 'correct' && ans2 === 'correct') {
+                showToast("Perfecte! L'anàlisi de modelització d'evaporació és correcta.", "text-emerald-400", "fa-circle-check");
+                audioSynth.playCorrect();
+            } else {
+                showToast("Hi ha alguna resposta errònia en els càlculs. Revisa la simulació.", "text-rose-400", "fa-circle-xmark");
+                audioSynth.playIncorrect();
+            }
+        }
+
+        function showToast(message, colorClass, iconClass) {
+            const toast = document.getElementById('toast-message');
+            const txt = document.getElementById('toast-text');
+            const icon = document.getElementById('toast-icon');
+
+            txt.innerText = message;
+            icon.className = `${colorClass} text-xs`;
+            icon.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+
+            toast.className = "fixed bottom-6 right-6 bg-slate-900 border border-slate-800 text-slate-100 px-4 py-3 rounded-xl shadow-xl shadow-black/50 z-50 transform translate-y-0 opacity-100 transition-all duration-300 flex items-center space-x-2 text-xs";
+
+            setTimeout(() => {
+                toast.className = "fixed bottom-6 right-6 bg-slate-900 border border-slate-800 text-slate-100 px-4 py-3 rounded-xl shadow-xl shadow-black/50 z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-2 text-xs";
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
